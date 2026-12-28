@@ -31,6 +31,13 @@ jobs:
       - name: install dependencies
         run:
           uv sync
+      - name: Restore cached Profile
+        id: cache-profile-restore
+        uses: actions/cache/restore@v6
+        with:
+          path:
+            ${{ vars.PERSISTENT_PROFILE_DIR || './cloak_profile' }}
+          key: ${{ runner.os }}-profile
       - name: run task
         env:
           CORDCLOUD_EMAIL: ${{ secrets.CORDCLOUD_EMAIL }}
@@ -51,4 +58,12 @@ jobs:
           CLOAKBROWSER_LICENSE_KEY: ${{ secrets.CLOAKBROWSER_LICENSE_KEY }}
         run:
           uv run python main.py
-    
+      - name: Save Profile
+        id: cache-profile-save
+        uses: actions/cache/save@v6
+        with:
+          path:
+            ${{ vars.PERSISTENT_PROFILE_DIR || './cloak_profile' }}
+          key: ${{ steps.cache-profile-restore.outputs.cache-primary-key }}
+
+      
