@@ -48,6 +48,7 @@ jobs:
           USE_PERSISTENT_CONTEXT: ${{ vars.USE_PERSISTENT_CONTEXT }}
           HEADLESS: ${{ vars.HEADLESS }}
           SAVE_HTML: ${{ vars.SAVE_HTML }}
+          CLOAKBROWSER_LICENSE_KEY: ${{ secrets.CLOAKBROWSER_LICENSE_KEY }}
         run:
           uv run python main.py
     
