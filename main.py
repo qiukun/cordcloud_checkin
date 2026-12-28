@@ -316,8 +316,8 @@ def main():
 
     if USE_PERSISTENT:
         context = launch_persistent_context(
-            license_key=CLOAKBROWSER_LICENSE_KEY,
             PROFILE_DIR,
+            license_key=CLOAKBROWSER_LICENSE_KEY,
             headless=HEADLESS,
             humanize=True,
         )
