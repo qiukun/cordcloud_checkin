@@ -316,7 +316,6 @@ def main():
         context = launch_persistent_context(
             PROFILE_DIR,
             headless=HEADLESS,
-            viewport={"width": 1280, "height": 800},
             humanize=True,
         )
         # launch_persistent_context returns BrowserContext (Playwright-compatible)
@@ -324,7 +323,7 @@ def main():
         real_browser = None  # persistent context manages its own browser
     else:
         real_browser = launch(headless=HEADLESS, humanize=True)
-        context = real_browser.new_context(viewport={"width": 1280, "height": 800})
+        context = real_browser.new_context()
         page = context.new_page()
 
     results = []  # 收集各步骤结果用于邮件汇总
