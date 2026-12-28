@@ -70,6 +70,8 @@ USER_URL = "https://www.cordcloud.one/user"
 DEBUG_HTML_DIR = Path("./debug_html")
 SAVE_HTML = _env("SAVE_HTML", "true").lower() == "true"
 
+CLOAKBROWSER_LICENSE_KEY = _env("CLOAKBROWSER_LICENSE_KEY", "")
+
 # ── 调试工具 ─────────────────────────────────────
 
 def save_page_state(page, step_name: str) -> str | None:
@@ -314,6 +316,7 @@ def main():
 
     if USE_PERSISTENT:
         context = launch_persistent_context(
+            license_key=CLOAKBROWSER_LICENSE_KEY,
             PROFILE_DIR,
             headless=HEADLESS,
             humanize=True,
@@ -322,7 +325,7 @@ def main():
         page = context.new_page()
         real_browser = None  # persistent context manages its own browser
     else:
-        real_browser = launch(headless=HEADLESS, humanize=True)
+        real_browser = launch(license_key=CLOAKBROWSER_LICENSE_KEY, headless=HEADLESS, humanize=True)
         context = real_browser.new_context()
         page = context.new_page()
 
